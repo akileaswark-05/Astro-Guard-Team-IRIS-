@@ -27,7 +27,7 @@ export const DemoModal: React.FC<DemoModalProps> = ({
   const presets = [
     {
       id: "nominal_orbit",
-      name: "NOMINAL ORBIT // BASELINE EQUILIBRIUM",
+      name: "NOMINAL ORBIT · BASELINE EQUILIBRIUM",
       desc: "All physiological indicators in homeostasis. Baseline 1Hz telemetry and orbital telemetry.",
       icon: Moon,
       tag: "NOMINAL",

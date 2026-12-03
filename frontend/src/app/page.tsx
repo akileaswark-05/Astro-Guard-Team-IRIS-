@@ -114,6 +114,33 @@ const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
       updated_at: new Date().toISOString(),
     },
   },
+  co2_spike: {
+    vitals: {
+      heart_rate: 108,
+      systolic_bp: 142,
+      diastolic_bp: 90,
+      blood_sugar: 102,
+      body_temp: 37.3,
+      sleep_hours: 6.2,
+      mood_score: 4.5,
+    },
+    organStatus: {
+      cardiovascular: "WATCH",
+      neuro_behavioral: "WATCH",
+      metabolic_endocrine: "NOMINAL",
+      immune_radiation: "NOMINAL",
+    },
+    anomalyScore: 0.62,
+    spaceWeather: {
+      source: "NASA DONKI API (Nominal)",
+      solar_radiation_level: "NOMINAL",
+      kp_index: 2.0,
+      cme_flux: "Quiet background flux",
+      last_flare_class: "B3.0",
+      radiation_dose_rate_uSv_h: 23.1,
+      updated_at: new Date().toISOString(),
+    },
+  },
 };
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -464,12 +491,13 @@ export default function AstroGuardDashboard() {
           top: "56px",
           left: 0,
           bottom: "24vh",
-          width: "280px",
+          width: "clamp(305px, 20vw, 340px)",
           zIndex: 15,
           borderRight: "1px solid var(--vc-border-pink)",
           boxShadow: "2px 0 20px rgba(255, 42, 133, 0.15)",
           display: "flex",
           alignItems: "stretch",
+          overflow: "hidden",
         }}
       >
         <AnatomyVisualizer
@@ -494,7 +522,7 @@ export default function AstroGuardDashboard() {
           boxShadow: "-2px 0 20px rgba(0, 240, 255, 0.15)",
           display: "flex",
           alignItems: "stretch",
-          overflowY: "auto",
+          overflow: "hidden",
         }}
       >
         <FlightSurgeonPanel
@@ -521,6 +549,7 @@ export default function AstroGuardDashboard() {
           zIndex: 15,
           borderTop: "1px solid var(--vc-border-cyan)",
           boxShadow: "0 -2px 20px rgba(0, 240, 255, 0.15)",
+          overflow: "hidden",
         }}
       >
         <VitalsCharts
@@ -528,6 +557,8 @@ export default function AstroGuardDashboard() {
           currentVitals={currentVitals}
           selectedOrgan={selectedOrgan}
           organStatus={organStatus}
+          scenario={scenario}
+          anomalyScore={anomalyScore}
         />
       </div>
 

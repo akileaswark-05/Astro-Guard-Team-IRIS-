@@ -187,7 +187,7 @@ export const FlightSurgeonPanel: React.FC<FlightSurgeonPanelProps> = ({
   };
 
   return (
-    <div className="w-[350px] h-full flex flex-col justify-between p-4 select-none vc-glass-panel border-l border-cyan-400/30 z-10 overflow-hidden">
+    <div className="w-full h-full flex flex-col justify-between p-4 select-none vc-glass-panel border-l border-cyan-400/30 z-10 overflow-hidden">
       <div className="flex-1 overflow-y-auto pr-1 space-y-3">
         {/* Rail Header in Rajdhani Display / Monospace */}
         <div className="flex items-center justify-between pb-2.5 border-b border-cyan-400/30">
@@ -196,11 +196,11 @@ export const FlightSurgeonPanel: React.FC<FlightSurgeonPanelProps> = ({
               FLIGHT SURGEON
             </div>
             <div className="font-telemetry-mono text-[9px] text-pink-400">
-              NASA-STD-3001 // CLINICAL
+              NASA-STD-3001 · CLINICAL
             </div>
           </div>
           <div className="font-telemetry-mono text-[10px] px-2 py-0.5 bg-cyan-950/40 border border-cyan-400/50 text-cyan-300 rounded-[2px] shadow-[0_0_8px_rgba(0,240,255,0.2)]">
-            AI_CORE: ACTIVE
+            TRIAGE_CORE: ACTIVE
           </div>
         </div>
 
@@ -286,7 +286,7 @@ export const FlightSurgeonPanel: React.FC<FlightSurgeonPanelProps> = ({
                       </div>
                       {/* Subtle protocol completion weight */}
                       <div className="font-telemetry-mono text-[10px] text-pink-400 mt-1">
-                        PROTOCOL WEIGHT: {(item.xp / 100).toFixed(2)} // LOG VERIFIED
+                        PROTOCOL WEIGHT: {(item.xp / 100).toFixed(2)} · LOG VERIFIED
                       </div>
                     </div>
                   </div>

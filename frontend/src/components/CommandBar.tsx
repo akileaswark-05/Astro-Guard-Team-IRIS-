@@ -76,13 +76,14 @@ export const CommandBar: React.FC<CommandBarProps> = ({
   };
 
   const scenarioLabels: Record<string, string> = {
-    nominal_orbit: "NOMINAL ORBIT // BASELINE",
+    nominal_orbit: "NOMINAL ORBIT · BASELINE",
     solar_storm_tachycardia: "SOLAR FLARE & TACHYCARDIA",
     circadian_hypoglycemia: "CIRCADIAN & HYPOGLYCEMIA",
+    co2_spike: "CABIN CO2 SURGE",
   };
 
   return (
-    <header className="h-13 w-full px-5 py-2 flex items-center justify-between border-b border-[var(--vc-border-pink)] vc-glass-panel select-none z-30 shadow-[0_2px_15px_rgba(255,42,133,0.15)]">
+    <header className="h-[56px] w-full px-5 py-2 flex items-center justify-between border-b border-[var(--vc-border-pink)] vc-glass-panel select-none z-30 shadow-[0_2px_15px_rgba(255,42,133,0.15)]">
       {/* Left: Wordmark in Rajdhani Display + Mission Clock */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2">
@@ -225,7 +226,7 @@ export const CommandBar: React.FC<CommandBarProps> = ({
                 <div className="flex justify-between">
                   <span className="text-neutral-400">READINESS COEFFICIENT</span>
                   <span className="text-neutral-200">
-                    0.94 // OPTIMAL
+                    0.94 · OPTIMAL
                   </span>
                 </div>
                 <div className="flex justify-between">

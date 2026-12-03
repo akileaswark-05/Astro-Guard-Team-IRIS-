@@ -55,16 +55,16 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
   };
 
   return (
-    <div className="w-[280px] h-full flex flex-col justify-between p-4 select-none vc-glass-panel border-r border-pink-500/30 z-10">
+    <div className="w-full h-full flex flex-col justify-between px-3 py-3 select-none vc-glass-panel border-r border-pink-500/30 z-10 overflow-hidden">
       {/* Top Header */}
-      <div>
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-pink-500/30">
+      <div className="flex-1 min-h-0 flex flex-col">
+        <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-pink-500/30 shrink-0">
           <div>
             <div className="font-display-vc text-[13px] text-pink-400 tracking-wider">
               SYSTEM TELEMETRY
             </div>
             <div className="font-telemetry-mono text-[9px] text-cyan-300/80">
-              BIO_BUS: ACTIVE // 1Hz
+              BIO_BUS: ACTIVE · 1 Hz
             </div>
           </div>
           <div className="font-telemetry-mono text-[10px] px-2 py-0.5 bg-pink-950/40 border border-pink-500/50 text-pink-300 rounded-[2px] shadow-[0_0_8px_rgba(255,42,133,0.2)]">
@@ -73,7 +73,7 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
         </div>
 
         {/* Tactical Anatomical Vector Node Map */}
-        <div className="relative w-full h-[180px] bg-[#120824]/70 border border-purple-500/40 rounded-[2px] flex items-center justify-center my-2 p-2 overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0.15)]">
+        <div className="relative w-full flex-1 min-h-[115px] max-h-[180px] bg-[#120824]/70 border border-purple-500/40 rounded-[2px] flex items-center justify-center my-1.5 p-2 overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0.15)]">
           {/* Subtle grid background */}
           <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
             backgroundImage: "linear-gradient(to right, rgba(0,240,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,42,133,0.15) 1px, transparent 1px)",
@@ -149,7 +149,7 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
       </div>
 
       {/* 4 Organ Systems Tactical List with Vice City Outlines */}
-      <div className="space-y-2 mt-2">
+      <div className="space-y-1.5 mt-1.5 shrink-0">
         {SYSTEMS.map((sys) => {
           const sev = organStatus[sys.id] || "NOMINAL";
           const desc = getDescriptor(sev);
@@ -159,22 +159,25 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
             <button
               key={sys.id}
               onClick={() => onSelectOrgan(sys.id)}
-              className={`w-full text-left p-2.5 rounded-[2px] transition-all flex items-center justify-between border ${
+              className={`w-full text-left px-2.5 py-2 rounded-[2px] transition-all flex items-center justify-between gap-2 border ${
                 isSelected
                   ? "bg-[#1E0C38] border-cyan-400 shadow-[0_0_14px_rgba(0,240,255,0.35)]"
                   : "bg-[#130824]/70 hover:bg-[#1D0C36] border-pink-500/30 hover:border-pink-500/60 shadow-[0_0_8px_rgba(255,42,133,0.1)]"
               }`}
             >
-              <div className="min-w-0 pr-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-telemetry-mono text-[9px] text-pink-400 font-bold">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-telemetry-mono text-[9px] text-pink-400 font-bold shrink-0">
                     {sys.code}
                   </span>
-                  <span className="font-display-vc text-[13px] text-white tracking-wide truncate">
+                  <span
+                    className="font-display-vc text-[12px] text-white whitespace-nowrap"
+                    style={{ letterSpacing: "0.03em" }}
+                  >
                     {sys.name}
                   </span>
                 </div>
-                <div className="text-[11px] text-neutral-300 font-body-vc truncate mt-0.5">
+                <div className="text-[10.5px] text-neutral-300 font-body-vc truncate mt-0.5">
                   {sys.metricLabel}
                 </div>
               </div>
@@ -182,7 +185,7 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
               {/* Crisp Outlined Status Tag */}
               <div className="flex-shrink-0">
                 <span
-                  className={`px-2 py-0.5 rounded-[2px] text-[10px] font-telemetry-mono font-bold tracking-wider ${desc.className}`}
+                  className={`px-1.5 py-0.5 rounded-[2px] text-[9.5px] font-telemetry-mono font-bold tracking-wide ${desc.className}`}
                 >
                   {desc.code}
                 </span>
@@ -193,7 +196,7 @@ export const AnatomyVisualizer: React.FC<AnatomyVisualizerProps> = ({
       </div>
 
       {/* Footer Info */}
-      <div className="pt-3 mt-2 border-t border-pink-500/30 flex items-center justify-between text-[9px] font-telemetry-mono text-cyan-300/80">
+      <div className="pt-2.5 mt-1.5 border-t border-pink-500/30 flex items-center justify-between text-[9px] font-telemetry-mono text-cyan-300/80 shrink-0">
         <span>SENSOR PROTOCOL: NASA-3001</span>
         <span>CH: 04/04</span>
       </div>

@@ -63,7 +63,7 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({
               BIOMETRIC SELF-LOG
             </h3>
             <p className="font-telemetry-mono text-[9px] text-pink-400">
-              NASA HRP // SUBJECTIVE READINESS
+              NASA HRP · SUBJECTIVE READINESS
             </p>
           </div>
         </div>
